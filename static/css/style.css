@@ -401,174 +401,178 @@ body {
     object-fit: contain;
     border-radius: 12px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    --photo-scale: 1;
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
+        transform: scale(var(--photo-scale, 1));
     }
     to {
         opacity: 1;
+        transform: scale(var(--photo-scale, 1));
     }
 }
 
 @keyframes fadeOut {
     from {
         opacity: 1;
+        transform: scale(var(--photo-scale, 1));
     }
     to {
         opacity: 0;
+        transform: scale(var(--photo-scale, 1));
     }
 }
 
 @keyframes slideInLeft {
     from {
-        transform: translateX(-100%);
+        transform: translateX(-100%) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: translateX(0);
+        transform: translateX(0) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes slideInRight {
     from {
-        transform: translateX(100%);
+        transform: translateX(100%) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: translateX(0);
+        transform: translateX(0) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes slideInTop {
     from {
-        transform: translateY(-100%);
+        transform: translateY(-100%) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: translateY(0);
+        transform: translateY(0) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes slideInBottom {
     from {
-        transform: translateY(100%);
+        transform: translateY(100%) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: translateY(0);
+        transform: translateY(0) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes zoomIn {
     from {
-        transform: scale(0.3);
+        transform: scale(calc(0.3 * var(--photo-scale, 1)));
         opacity: 0;
     }
     to {
-        transform: scale(1);
+        transform: scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes zoomOut {
     from {
-        transform: scale(1.5);
+        transform: scale(calc(1.5 * var(--photo-scale, 1)));
         opacity: 0;
     }
     to {
-        transform: scale(1);
+        transform: scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes rotateIn {
     from {
-        transform: rotate(-180deg) scale(0.5);
+        transform: rotate(-180deg) scale(calc(0.5 * var(--photo-scale, 1)));
         opacity: 0;
     }
     to {
-        transform: rotate(0deg) scale(1);
+        transform: rotate(0deg) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes rotateIn3D {
     from {
-        transform: rotateY(90deg);
+        transform: rotateY(90deg) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: rotateY(0deg);
+        transform: rotateY(0deg) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes flipInX {
     from {
-        transform: perspective(400px) rotateX(90deg);
+        transform: perspective(400px) rotateX(90deg) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: perspective(400px) rotateX(0deg);
+        transform: perspective(400px) rotateX(0deg) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes flipInY {
     from {
-        transform: perspective(400px) rotateY(90deg);
+        transform: perspective(400px) rotateY(90deg) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: perspective(400px) rotateY(0deg);
+        transform: perspective(400px) rotateY(0deg) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes bounceIn {
     0% {
-        transform: scale(0.3);
+        transform: scale(calc(0.3 * var(--photo-scale, 1)));
         opacity: 0;
     }
     50% {
-        transform: scale(1.1);
+        transform: scale(calc(1.1 * var(--photo-scale, 1)));
     }
     70% {
-        transform: scale(0.9);
+        transform: scale(calc(0.9 * var(--photo-scale, 1)));
     }
     100% {
-        transform: scale(1);
+        transform: scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes swingIn {
     0% {
-        transform: rotate(-30deg);
+        transform: rotate(-30deg) scale(var(--photo-scale, 1));
         transform-origin: top center;
         opacity: 0;
     }
     25% {
-        transform: rotate(15deg);
+        transform: rotate(15deg) scale(var(--photo-scale, 1));
         transform-origin: top center;
     }
     50% {
-        transform: rotate(-10deg);
+        transform: rotate(-10deg) scale(var(--photo-scale, 1));
         transform-origin: top center;
     }
     75% {
-        transform: rotate(5deg);
+        transform: rotate(5deg) scale(var(--photo-scale, 1));
         transform-origin: top center;
     }
     100% {
-        transform: rotate(0deg);
+        transform: rotate(0deg) scale(var(--photo-scale, 1));
         transform-origin: top center;
         opacity: 1;
     }
@@ -576,22 +580,22 @@ body {
 
 @keyframes scaleAndRotate {
     from {
-        transform: scale(0) rotate(180deg);
+        transform: scale(0) rotate(180deg) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: scale(1) rotate(0deg);
+        transform: scale(1) rotate(0deg) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }
 
 @keyframes slideDiagonal {
     from {
-        transform: translate(-100%, -100%);
+        transform: translate(-100%, -100%) scale(var(--photo-scale, 1));
         opacity: 0;
     }
     to {
-        transform: translate(0, 0);
+        transform: translate(0, 0) scale(var(--photo-scale, 1));
         opacity: 1;
     }
 }

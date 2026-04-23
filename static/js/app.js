@@ -109,6 +109,14 @@ class PhotoPlayer {
         this.nextBtn.addEventListener('click', () => this.nextPhoto());
         this.playPauseBtn.addEventListener('click', () => this.togglePlayPause());
         this.shuffleBtn.addEventListener('click', () => this.shufflePhotos());
+        
+        this.playerCanvas.addEventListener('click', (e) => {
+            if (e.target === this.playerCanvas || 
+                e.target === this.photoDisplay || 
+                e.target === this.playerBackground) {
+                this.nextPhoto();
+            }
+        });
     }
 
     handleDragOver(e) {
@@ -518,23 +526,10 @@ class PhotoPlayer {
 
         img.style.left = position.left;
         img.style.top = position.top;
-        img.style.transform = `scale(${position.scale})`;
+        img.style.setProperty('--photo-scale', position.scale);
         img.style.zIndex = position.zIndex;
 
-        const duration = this.animationDurations[effect] || 800;
-        
         this.photoDisplay.appendChild(img);
-
-        setTimeout(() => {
-            if (img.parentElement) {
-                img.style.animation = 'fadeOut 0.5s ease forwards';
-                setTimeout(() => {
-                    if (img.parentElement) {
-                        img.remove();
-                    }
-                }, 500);
-            }
-        }, duration + 2000);
     }
 
     updateEffect() {
