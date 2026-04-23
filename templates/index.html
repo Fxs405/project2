@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>照片播放器</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📷 照片播放器</h1>
+            <p class="subtitle">上传照片，享受精彩播放效果</p>
+        </header>
+
+        <main class="main-content">
+            <section id="upload-section" class="section">
+                <div class="upload-container">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📁</div>
+                        <p class="upload-text">点击或拖拽照片到此处上传</p>
+                        <p class="upload-hint">支持 JPG, PNG, GIF, BMP, WEBP 格式</p>
+                        <input type="file" id="file-input" multiple accept="image/*">
+                    </div>
+                    <div class="upload-progress" id="upload-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <p class="progress-text" id="progress-text">上传中...</p>
+                    </div>
+                </div>
+
+                <div class="photo-list-section" id="photo-list-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>📸 已上传照片 (<span id="photo-count">0</span>)</h2>
+                        <div class="header-actions">
+                            <button id="clear-all-btn" class="btn btn-secondary">清空所有</button>
+                            <button id="start-player-btn" class="btn btn-primary">开始播放</button>
+                        </div>
+                    </div>
+                    <div class="photo-grid" id="photo-grid"></div>
+                </div>
+            </section>
+
+            <section id="player-section" class="section" style="display: none;">
+                <div class="player-header">
+                    <button id="back-btn" class="btn btn-secondary">← 返回</button>
+                    <div class="player-controls">
+                        <div class="control-group">
+                            <label>播放效果:</label>
+                            <select id="effect-select" class="control-select">
+                                <option value="random">随机效果</option>
+                                <option value="fade">淡入淡出</option>
+                                <option value="slide">滑动</option>
+                                <option value="zoom">缩放</option>
+                                <option value="rotate">旋转</option>
+                                <option value="flip">翻转</option>
+                                <option value="bounce">弹跳</option>
+                                <option value="swing">摇摆</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>播放模式:</label>
+                            <select id="mode-select" class="control-select">
+                                <option value="auto">自动播放</option>
+                                <option value="manual">手动播放</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>播放间隔:</label>
+                            <select id="interval-select" class="control-select">
+                                <option value="2000">2秒</option>
+                                <option value="3000" selected>3秒</option>
+                                <option value="4000">4秒</option>
+                                <option value="5000">5秒</option>
+                                <option value="8000">8秒</option>
+                                <option value="10000">10秒</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="player-canvas" id="player-canvas">
+                    <div class="player-background" id="player-background"></div>
+                    <div class="photo-display" id="photo-display"></div>
+                </div>
+
+                <div class="player-footer">
+                    <div class="playback-controls">
+                        <button id="prev-btn" class="btn btn-icon" title="上一张">⏮</button>
+                        <button id="play-pause-btn" class="btn btn-icon btn-play" title="播放/暂停">▶</button>
+                        <button id="next-btn" class="btn btn-icon" title="下一张">⏭</button>
+                        <button id="shuffle-btn" class="btn btn-icon" title="随机切换">🔀</button>
+                    </div>
+                    <div class="photo-info">
+                        <span id="current-photo-info">准备播放...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 照片播放器 | 让美好瞬间更加精彩</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
