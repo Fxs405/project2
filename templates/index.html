@@ -18,9 +18,10 @@
                 <div class="upload-container">
                     <div class="upload-area" id="upload-area">
                         <div class="upload-icon">📁</div>
-                        <p class="upload-text">点击或拖拽照片到此处上传</p>
-                        <p class="upload-hint">支持 JPG, PNG, GIF, BMP, WEBP 格式</p>
+                        <p class="upload-text">点击或拖拽照片/文件夹到此处上传</p>
+                        <p class="upload-hint">支持 JPG, PNG, GIF, BMP, WEBP 格式，支持文件夹上传</p>
                         <input type="file" id="file-input" multiple accept="image/*">
+                        <input type="file" id="folder-input" webkitdirectory multiple style="display: none;">
                     </div>
                     <div class="upload-progress" id="upload-progress" style="display: none;">
                         <div class="progress-bar">
@@ -30,21 +31,10 @@
                     </div>
                 </div>
 
-                <div class="photo-list-section" id="photo-list-section" style="display: none;">
+                <div class="play-settings" id="play-settings" style="display: none;">
                     <div class="section-header">
-                        <h2>📸 已上传照片 (<span id="photo-count">0</span>)</h2>
-                        <div class="header-actions">
-                            <button id="clear-all-btn" class="btn btn-secondary">清空所有</button>
-                            <button id="start-player-btn" class="btn btn-primary">开始播放</button>
-                        </div>
+                        <h2>🎬 播放设置</h2>
                     </div>
-                    <div class="photo-grid" id="photo-grid"></div>
-                </div>
-            </section>
-
-            <section id="player-section" class="section" style="display: none;">
-                <div class="player-header">
-                    <button id="back-btn" class="btn btn-secondary">← 返回</button>
                     <div class="player-controls">
                         <div class="control-group">
                             <label>播放效果:</label>
@@ -78,6 +68,24 @@
                             </select>
                         </div>
                     </div>
+                </div>
+
+                <div class="photo-list-section" id="photo-list-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>📸 已上传照片 (<span id="photo-count">0</span>)</h2>
+                        <div class="header-actions">
+                            <button id="clear-all-btn" class="btn btn-secondary">清空所有</button>
+                            <button id="start-player-btn" class="btn btn-primary">开始播放</button>
+                        </div>
+                    </div>
+                    <div class="photo-grid" id="photo-grid"></div>
+                </div>
+            </section>
+
+            <section id="player-section" class="section" style="display: none;">
+                <div class="player-header">
+                    <button id="back-btn" class="btn btn-secondary">← 返回</button>
+                    <div class="player-title">🎬 正在播放</div>
                 </div>
 
                 <div class="player-canvas" id="player-canvas">

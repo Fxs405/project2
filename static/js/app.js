@@ -50,10 +50,12 @@ class PhotoPlayer {
     cacheElements() {
         this.uploadArea = document.getElementById('upload-area');
         this.fileInput = document.getElementById('file-input');
+        this.folderInput = document.getElementById('folder-input');
         this.uploadProgress = document.getElementById('upload-progress');
         this.progressFill = document.getElementById('progress-fill');
         this.progressText = document.getElementById('progress-text');
         
+        this.playSettings = document.getElementById('play-settings');
         this.photoListSection = document.getElementById('photo-list-section');
         this.photoGrid = document.getElementById('photo-grid');
         this.photoCount = document.getElementById('photo-count');
@@ -86,6 +88,14 @@ class PhotoPlayer {
         this.uploadArea.addEventListener('drop', (e) => this.handleDrop(e));
         this.fileInput.addEventListener('change', (e) => this.handleFileSelect(e));
         
+        this.uploadArea.addEventListener('click', (e) => {
+            if (e.target === this.uploadArea || e.target.parentElement === this.uploadArea) {
+                this.folderInput.click();
+            }
+        });
+        
+        this.folderInput.addEventListener('change', (e) => this.handleFolderSelect(e));
+        
         this.clearAllBtn.addEventListener('click', () => this.clearAllPhotos());
         this.startPlayerBtn.addEventListener('click', () => this.startPlayer());
         
@@ -111,12 +121,74 @@ class PhotoPlayer {
         this.uploadArea.classList.remove('drag-over');
     }
 
-    handleDrop(e) {
+    async handleDrop(e) {
         e.preventDefault();
         this.uploadArea.classList.remove('drag-over');
         
-        const files = Array.from(e.dataTransfer.files).filter(file => 
-            file.type.startsWith('image/')
+        const items = e.dataTransfer.items;
+        const files = [];
+        
+        if (items && items.length > 0) {
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                if (item.kind === 'file') {
+                    const entry = item.webkitGetAsEntry ? item.webkitGetAsEntry() : null;
+                    if (entry) {
+                        await this.processEntry(entry, files);
+                    } else {
+                        const file = item.getAsFile();
+                        if (file && this.isImageFile(file.name)) {
+                            files.push(file);
+                        }
+                    }
+                }
+            }
+        } else {
+            const droppedFiles = Array.from(e.dataTransfer.files).filter(file => 
+                this.isImageFile(file.name)
+            );
+            files.push(...droppedFiles);
+        }
+        
+        if (files.length > 0) {
+            this.uploadFiles(files);
+        } else {
+            this.showToast('没有找到有效的图片文件', 'warning');
+        }
+    }
+
+    async processEntry(entry, files) {
+        if (entry.isFile) {
+            return new Promise((resolve) => {
+                entry.file((file) => {
+                    if (this.isImageFile(file.name)) {
+                        files.push(file);
+                    }
+                    resolve();
+                });
+            });
+        } else if (entry.isDirectory) {
+            return new Promise((resolve) => {
+                const reader = entry.createReader();
+                reader.readEntries(async (entries) => {
+                    for (const subEntry of entries) {
+                        await this.processEntry(subEntry, files);
+                    }
+                    resolve();
+                });
+            });
+        }
+    }
+
+    isImageFile(filename) {
+        const extensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
+        const ext = filename.split('.').pop().toLowerCase();
+        return extensions.includes(ext);
+    }
+
+    handleFileSelect(e) {
+        const files = Array.from(e.target.files).filter(file => 
+            this.isImageFile(file.name)
         );
         
         if (files.length > 0) {
@@ -124,13 +196,15 @@ class PhotoPlayer {
         }
     }
 
-    handleFileSelect(e) {
+    handleFolderSelect(e) {
         const files = Array.from(e.target.files).filter(file => 
-            file.type.startsWith('image/')
+            this.isImageFile(file.name)
         );
         
         if (files.length > 0) {
             this.uploadFiles(files);
+        } else {
+            this.showToast('文件夹中没有找到有效的图片文件', 'warning');
         }
     }
 
@@ -177,6 +251,7 @@ class PhotoPlayer {
         }
 
         this.fileInput.value = '';
+        this.folderInput.value = '';
     }
 
     async loadPhotos() {
@@ -197,6 +272,7 @@ class PhotoPlayer {
         
         if (this.photos.length === 0) {
             this.photoListSection.style.display = 'none';
+            this.playSettings.style.display = 'none';
             this.photoGrid.innerHTML = `
                 <div class="empty-state">
                     <div class="empty-icon">🖼️</div>
@@ -208,6 +284,7 @@ class PhotoPlayer {
         }
 
         this.photoListSection.style.display = 'block';
+        this.playSettings.style.display = 'block';
         
         this.photoGrid.innerHTML = this.photos.map((photo, index) => `
             <div class="photo-item" data-index="${index}">
@@ -466,10 +543,12 @@ class PhotoPlayer {
     updateMode() {
         const mode = this.modeSelect.value;
         
-        if (mode === 'auto' && !this.isPlaying) {
-            this.startAutoPlay();
-        } else if (mode === 'manual' && this.isPlaying) {
-            this.stopAutoPlay();
+        if (this.playerSection.style.display !== 'none') {
+            if (mode === 'auto' && !this.isPlaying) {
+                this.startAutoPlay();
+            } else if (mode === 'manual' && this.isPlaying) {
+                this.stopAutoPlay();
+            }
         }
     }
 
